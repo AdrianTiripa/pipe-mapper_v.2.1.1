@@ -1,0 +1,88 @@
+# Pipe Mapper v2.1 defaults. Every key a profile or --set may change must exist here.
+[video]
+expected_size = []
+[lens]
+model = "OPENCV_FISHEYE"
+params = []
+[pipe]
+diameter_cm = 0.0
+[overlays]
+boxes = []
+
+[tracking]
+work_width = 960          # tracking resolution (pixels); coordinates are stored in native pixels
+max_tracks = 900
+grid = [8, 5]             # spatial balance of new corners
+min_distance_px = 8       # at work resolution
+quality = 0.01
+theta_range_deg = [5.0, 82.0]
+fb_max_px = 0.7           # forward-backward check at work resolution
+duplicate_mad = 0.15      # mean |difference| (grey levels) below which a frame is an exact repeat
+static_motion_px = 5.0    # median flow above which a still track is a camera-fixed artefact
+
+[motion]
+keyframe_px = 10.0        # new keyframe when the median track displacement (native px) exceeds this ...
+keyframe_survival = 0.6   # ... or fewer than this fraction of the keyframe's tracks survive ...
+keyframe_max_frames = 15  # ... or after this many distinct frames
+window_s = 2.0            # camera tilt/offset shared over this window
+min_tracks = 15
+min_quadrants = 2         # clock quadrants with 5+ tracks (pose is shared per window, so 2 suffice for dz + rotation)
+gate_px = 1.0             # accepted if median residual <= gate_px + gate_rel x median image motion
+gate_rel = 0.35           # residuals of 10-25 % of image motion are normal here and do not bias dz (diagnosis)
+nonwall_gate_rel = 0.20   # stricter when the validity test found a non-wall surface in view
+typical_rel_residual = 0.15   # sd is inflated in proportion above this residual / motion ratio
+prior_tilt_rad = 0.03         # around the focus of expansion measured per window (not around zero)
+lens_valid_theta_deg = [12.0, 44.0]   # angles about the tube axis where the lens model reads motion consistently
+prior_offset_frac = 0.30
+max_tilt_rad = 0.35
+max_offset_frac = 0.70
+band_split_deg = [20.0, 34.0]   # side-wall validity test: inner / middle (reference) / outer bands
+band_ratio_max = 1.6            # bands disagreeing by more than this: wall model invalid for the inner band
+
+[cable]
+readings = []
+display_step_m = 0.1      # displayed resolution
+sigma_transition_m = 0.05 # rounding of a displayed value at a transition
+slack_step_m = 0.03       # allowed change of cable origin + slack between two transitions (Cauchy beyond)
+slack_detect_m = 0.12     # cable moved this much while vision says the head was still (confident): slack
+vision_sigma_floor_m = 0.0003
+gap_sigma_m_per_s = 0.15  # station uncertainty growth per second where vision has no measurement
+
+[anchors]
+contact = [] # optional [seconds from start, lens travel in metres]
+# Distances known independently of the video, between two moments of THIS recording.
+# Each entry [t_a_s, t_b_s, distance_m, sd_m] adds the row  s(t_b) - s(t_a) = distance_m  to every fusion
+# variant except the pure-vision reference. Example: lens at frame 0 and at cap contact in a tube of known
+# length. One anchor fixes the overall scale; it does not remove scale errors that vary along the run.
+distances = []
+
+[revisit]
+enabled = true
+step_s = 0.5
+min_inliers = 40
+features = 900            # SIFT features per keyframe for appearance matching
+ratio_margin = 1.3
+
+[regions]
+sample_hz = 10.0
+width = 960
+novelty_z = 4.0
+min_views = 3
+cells_px = [15, 30, 60]   # novelty cell sizes at the work width (15 px = 30 native px: screw heads)
+novelty_z_per_scale = [6.0, 4.0, 4.0]   # the finest cells are noisier: stricter threshold
+persist_scene_px = 120.0  # wall motion (native px) over the last 4 s needed before a hot cell can be called camera-fixed
+join_cells = 1            # hot cells this close (finest grid) form one blob
+link_px = 60.0            # tracks closer than this (native px) in shared frames join one region
+local_spacing_diameters = 2.0 # one reconstruction per +/- this many pipe diameters (in rank order) ...
+local_frame_overlap = 0.5     # ... or per set of frames: skip a finding sharing >= this share of its frames with a chosen one
+local_max = 0                 # optional hard cap on reconstructions (0 = none)
+local_frames = 28
+local_threads = 2
+
+[unroll]                          # unrolled wall image (v2.0.1 sampling, v2.1 trajectory and poses)
+adaptive_band = true
+station_step_m = 0.005
+clock_bins = 180
+theta_band_deg = [28.0, 75.0]
+theta_best_deg = 42.0
+theta_sigma_deg = 10.0

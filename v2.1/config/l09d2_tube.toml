@@ -1,0 +1,15 @@
+# Pipe Mapper v2.1 camera profile: L09D2 native 1920x1080, 7.5 cm inner diameter tube.
+# Model inputs only. Survey data (length, stations, landmarks) must never go here.
+[video]
+expected_size = [1920, 1080]
+
+[lens]
+model = "OPENCV_FISHEYE"
+params = [1232.851451075717, 1229.8194626255013, 950.2436997243823, 392.326491069329, -0.0750071241240487, -0.003484306654389947, 0.0, 0.0]
+
+[pipe]
+diameter_cm = 7.5
+
+[overlays]
+# native pixels: left, top, exclusive right, exclusive bottom. Excluded from motion and detection, kept for OCR.
+boxes = [[1320, 180, 1730, 270], [1050, 750, 1730, 850]]

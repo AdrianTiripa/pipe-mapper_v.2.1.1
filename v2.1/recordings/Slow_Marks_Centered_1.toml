@@ -1,0 +1,6 @@
+# Facts about the Slow_Marks_Centered_1 recording, known independently of the video.
+# Lens at frame 0 -> lens at cap contact: "around 250 cm" (user-stated, from the 2.57 m tube and where the head
+# starts and stops). Cap contact taken as 71.0 s (closest approach by eye / end-circle size).
+# sd 0.03 m is an assumption for "around". The survey fixture stations are NOT used here.
+[anchors]
+distances = [[0.0, 71.0, 2.50, 0.03]]

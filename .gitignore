@@ -1,0 +1,9 @@
+runs/
+cache/
+__pycache__/
+*.pyc
+data/**/*.mkv
+data/**/*.MOV
+data/**/*.mov
+data/**/*.mp4
+data/**/*.avi
